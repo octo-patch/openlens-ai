@@ -42,7 +42,13 @@ class TestLLMProvider(unittest.TestCase):
             resolve_minimax_region("mars")
 
     def test_current_minimax_models(self):
-        self.assertEqual(list(MINIMAX_MODEL_THINKING), ["MiniMax-M3.1-Flash", "MiniMax-M3"])
+        self.assertEqual(list(MINIMAX_MODEL_THINKING), ["MiniMax-M4", "MiniMax-M3.1-Flash", "MiniMax-M3"])
+
+    def test_m4_always_uses_adaptive_thinking(self):
+        for enable_thinking in (True, False):
+            with self.subTest(enable_thinking=enable_thinking):
+                self.assertEqual(build_extra_body("minimax", "MiniMax-M4", enable_thinking),
+                                 {"thinking": {"type": "adaptive"}})
 
     def test_flash_always_uses_adaptive_thinking(self):
         for enable_thinking in (True, False):

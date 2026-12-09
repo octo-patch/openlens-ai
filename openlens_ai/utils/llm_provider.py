@@ -44,6 +44,7 @@ MINIMAX_DEFAULT_REGION = "global_en"
 # thinking modes each model supports; the first mode is the fallback when a
 # requested mode is unavailable.
 MINIMAX_MODEL_THINKING: dict[str, tuple[str, ...]] = {
+    "MiniMax-M4": ("adaptive",),
     "MiniMax-M3.1-Flash": ("adaptive",),
     "MiniMax-M3": ("adaptive", "disabled"),
 }
